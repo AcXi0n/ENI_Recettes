@@ -1,0 +1,11 @@
+/* ---------- Pied de page ---------- */
+
+.footer {
+  margin-top: 40px;
+  padding: 24px;
+  text-align: center;
+  font-family: var(--serif);
+  font-style: italic;
+  background: var(--olive);
+  color: #f3efdc;
+}

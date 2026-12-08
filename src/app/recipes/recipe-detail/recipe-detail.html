@@ -1,0 +1,200 @@
+<app-header
+  [showSearch]="false"
+  [showBack]="true"
+  backLabel="Retour aux recettes"
+  backUrl="/"
+  kicker="Découverte gourmande"
+  [title]="recipe()!.recipe_title"
+/>
+
+@if (recipe(); as r) {
+
+  <main class="recipe-page">
+
+    <!-- Retour -->
+    <a routerLink="/" class="back-link">
+      ← Retour aux recettes
+    </a>
+
+    <!-- En-tête de la recette -->
+    <section class="recipe-hero">
+
+      <div class="recipe-hero__content">
+
+        <div class="recipe-tags">
+          <span class="tag">{{ r.category }}</span>
+          <span class="tag tag--olive">{{ r.cuisine }}</span>
+          <span class="tag tag--butter">{{ r.course }}</span>
+        </div>
+
+        <h1>{{ r.recipe_title }}</h1>
+
+        <p class="recipe-description">
+          {{ r.description }}
+        </p>
+
+        <div class="recipe-rating">
+          <span class="stars">{{ stars() }}</span>
+          <strong>{{ r.rating }} / 5</strong>
+          <span class="muted">({{ r.vote_count }} avis)</span>
+        </div>
+
+        <p class="recipe-author">
+          👩‍🍳 Proposée par <strong>{{ r.author }}</strong>
+        </p>
+
+      </div>
+
+      <div class="recipe-hero__visual">
+        <span>🍽️</span>
+      </div>
+
+    </section>
+
+    <!-- Informations principales -->
+    <section class="recipe-infos">
+
+      <div class="info-card">
+        <span class="info-icon">⏱️</span>
+        <div>
+          <span class="info-label">Préparation</span>
+          <strong>{{ r.prep_time ?? '—' }} min</strong>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <span class="info-icon">🔥</span>
+        <div>
+          <span class="info-label">Cuisson</span>
+          <strong>{{ r.cook_time ?? '—' }} min</strong>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <span class="info-icon">⌛</span>
+        <div>
+          <span class="info-label">Temps total</span>
+          <strong>{{ totalTime() }} min</strong>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <span class="info-icon">⭐</span>
+        <div>
+          <span class="info-label">Popularité</span>
+          <strong>{{ r.vote_count }} avis</strong>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Contenu principal -->
+    <section class="recipe-content">
+
+      <!-- Ingrédients -->
+      <article class="ingredients-section">
+
+        <h2>
+          <span>🥕</span>
+          Les ingrédients
+        </h2>
+
+        <p class="section-description">
+          Tout ce qu'il vous faut pour réaliser cette recette.
+        </p>
+
+        <ul class="ingredients-list">
+          @for (ingredient of ingredientsList(); track $index) {
+            <li>
+              <span class="ingredient-check">✓</span>
+              {{ ingredient }}
+            </li>
+          }
+        </ul>
+
+      </article>
+
+      <!-- Préparation -->
+      <article class="instructions-section">
+
+        <h2>
+          <span>👨‍🍳</span>
+          Préparation
+        </h2>
+
+        <p class="section-description">
+          Suivez les étapes pour réussir votre recette.
+        </p>
+
+        <ol class="instructions-list">
+          @for (instruction of instructionsList(); track $index) {
+            <li>
+              <span class="step-number">{{ $index + 1 }}</span>
+              <p>{{ instruction }}</p>
+            </li>
+          }
+        </ol>
+
+      </article>
+
+    </section>
+
+    <!-- Informations complémentaires -->
+    <section class="recipe-extra">
+
+      <h2>Quelques informations supplémentaires</h2>
+
+      <div class="extra-grid">
+
+        <div class="extra-item">
+          <span>🌍 Cuisine</span>
+          <strong>{{ r.cuisine }}</strong>
+        </div>
+
+        <div class="extra-item">
+          <span>🍴 Type de plat</span>
+          <strong>{{ r.course }}</strong>
+        </div>
+
+        <div class="extra-item">
+          <span>🥗 Régime alimentaire</span>
+          <strong>{{ r.diet || 'Non renseigné' }}</strong>
+        </div>
+
+        <div class="extra-item">
+          <span>🏷️ Catégorie</span>
+          <strong>{{ r.category }}</strong>
+        </div>
+
+        <div class="extra-item">
+          <span>❤️ Santé</span>
+          <strong>{{ r.record_health || 'Non renseigné' }}</strong>
+        </div>
+
+      </div>
+
+      @if (r.tags) {
+        <div class="recipe-keywords">
+          <h3>Tags</h3>
+
+          @for (tag of tagsList(); track $index) {
+            <span class="keyword">{{ tag.trim() }}</span>
+          }
+        </div>
+      }
+
+    </section>
+
+    <!-- Source -->
+    @if (r.url) {
+      <div class="recipe-source">
+        <a [href]="r.url" target="_blank" rel="noopener noreferrer">
+          Consulter la recette originale ↗
+        </a>
+      </div>
+    }
+
+  </main>
+}
+
+<app-footer />

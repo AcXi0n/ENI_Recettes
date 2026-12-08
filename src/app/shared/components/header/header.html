@@ -1,0 +1,47 @@
+
+<header class="header">
+
+  <div class="header__inner">
+
+    <a class="brand" routerLink="/" aria-label="Accueil">
+      <span class="brand__icon" aria-hidden="true">🍳</span>
+      <span class="brand__name">Le Carnet Gourmand</span>
+    </a>
+
+    @if (showSearch()) {
+      <form class="search" role="search" (submit)="$event.preventDefault()">
+
+        <label class="visually-hidden" for="search">
+          Rechercher une recette
+        </label>
+
+        <input
+          id="search"
+          type="search"
+          placeholder="Rechercher une recette, un auteur, une catégorie…"
+          [value]="query()"
+          (input)="onSearch($event)"
+          autocomplete="off"
+        />
+
+        <button type="submit" aria-label="Rechercher">
+          🔍
+        </button>
+
+      </form>
+    }
+
+    @if (showBack()) {
+      <a class="back" [routerLink]="backUrl()">
+        ← {{ backLabel() }}
+      </a>
+    }
+
+  </div>
+
+  <div class="hero">
+    <p class="hero__kicker">{{ kicker() }}</p>
+    <h1>{{ title() }}</h1>
+  </div>
+
+</header>

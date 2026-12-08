@@ -1,0 +1,72 @@
+<main class="page">
+  @if (!isSearching()) {
+    <section aria-labelledby="top-title">
+      <h2 id="top-title" class="section-title">
+        <span>Les stars du moment</span>
+      </h2>
+
+      <div class="featured">
+        @for (recipe of featured(); track recipe.id; let i = $index) {
+          <article class="feature" [class.feature--first]="i === 0">
+            <div class="feature__visual" aria-hidden="true">
+              <span class="feature__emoji">{{ emoji(recipe) }}</span>
+              <span class="medal">N° {{ i + 1 }}</span>
+            </div>
+            <div class="feature__body">
+              <p class="tag">{{ recipe.category }} · {{ recipe.cuisine }}</p>
+              <h3>{{ recipe.recipe_title }}</h3>
+              <p class="description">{{ recipe.description }}</p>
+              <p class="rating">
+                <span class="stars" aria-hidden="true">{{ stars(recipe) }}</span>
+                <span>{{ recipe.rating }} / 5</span>
+                <span class="muted">({{ recipe.vote_count }} avis)</span>
+              </p>
+              <p class="meta">
+                <span>⏱ {{ totalTime(recipe) }} min</span>
+                <span>👩‍🍳 {{ recipe.author }}</span>
+              </p>
+            </div>
+          </article>
+        }
+      </div>
+    </section>
+  }
+
+  <section aria-labelledby="all-title">
+    <h2 id="all-title" class="section-title">
+      <span>{{ isSearching() ? 'Résultats de la recherche' : 'Toutes nos recettes' }}</span>
+    </h2>
+
+    @if (isSearching()) {
+      <p class="results-info">
+        {{ others().length }} recette(s) pour « {{ query() }} »
+        <button type="button" class="link" (click)="clearSearch.emit()">Effacer</button>
+      </p>
+    }
+
+    @if (others().length === 0) {
+      <p class="empty">Aucune recette ne correspond à votre recherche. 🥄</p>
+    } @else {
+      <div class="grid">
+        @for (recipe of others(); track recipe.id) {
+          <article class="card" [routerLink]="['detail/', recipe.recipe_title]">
+            <div class="card__visual" aria-hidden="true">{{ emoji(recipe) }}</div>
+            <div class="card__body">
+              <p class="tag">{{ recipe.category }}</p>
+              <h3>{{ recipe.recipe_title }}</h3>
+              <p class="rating">
+                <span class="stars" aria-hidden="true">{{ stars(recipe) }}</span>
+                <span>{{ recipe.rating }}</span>
+                <span class="muted">({{ recipe.vote_count }})</span>
+              </p>
+              <p class="meta">
+                <span>⏱ {{ totalTime(recipe) }} min</span>
+                <span>{{ recipe.author }}</span>
+              </p>
+            </div>
+          </article>
+        }
+      </div>
+    }
+  </section>
+</main>

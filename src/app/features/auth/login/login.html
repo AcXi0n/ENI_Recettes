@@ -20,7 +20,7 @@
       <p class="message" role="alert">{{ message() }}</p>
     }
 
-    @if (!this.authService.isLogged) {
+    @if (!this.authService.isAuthenticated()) {
       <form (ngSubmit)="login()">
         <div class="field">
           <label for="username">Identifiant</label>
@@ -35,7 +35,7 @@
           <label for="password">Mot de passe</label>
           <input
             id="password" name="password" [(ngModel)]="password" type="password"
-            required maxlength="128" type="password"
+            required maxlength="128"
           />
           <label class="show" for="show-password">
           </label>

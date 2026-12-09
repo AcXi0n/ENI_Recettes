@@ -18,18 +18,12 @@ export class Login {
   message: WritableSignal<string> = signal('');
 
   login() {
-    console.log(this.username, this.password);
-    this.authService.login(this.username, this.password).subscribe({
-      next: () => {
-        this.message.set('Connexion réussie');
-        this.authService.isLogged = true;
-      },
-      error: () => this.message.set('Identifiants incorrects'),
-    });
+    this.message.set('Redirection vers le fournisseur OAuth2...');
+    this.authService.login();
   }
 
   logout() {
-    this.authService.isLogged = false;
-    this.message.set('Déconnexion ...');
+    this.message.set('Déconnexion...');
+    this.authService.logout();
   }
 }

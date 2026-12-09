@@ -1,4 +1,3 @@
-
 <header class="header">
 
   <div class="header__inner">
@@ -36,11 +35,11 @@
         ← {{ backLabel() }}
       </a>
     }
-    @if (!this.authService.isLogged) {
+    @if (!this.authService.isAuthenticated()) {
       <button class="btn" aria-label="Se connecter" [routerLink]="['/login']">Connexion</button>
     } @else {
       <a class="back" href="/ajout">Ajouter une nouvelle recette</a>
-      <button class="btn" aria-label="Se déconnecter" [routerLink]="['/login']">Déconnexion</button>
+      <button class="btn" aria-label="Se déconnecter" type="button" (click)="authService.logout()">Déconnexion</button>
     }
 
   </div>

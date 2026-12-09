@@ -1,11 +1,12 @@
 import { Component, computed, inject, signal, WritableSignal } from '@angular/core';
 
 import { Recipe } from '../../models/recipe';
-import { RecipeService } from '../../services/recipe-service';
+import { RecipeService } from '../../services/recipe-service/recipe-service';
 import { RouterLink } from '@angular/router';
 import { Footer } from '../../shared/components/footer/footer';
 import { RecipeList } from '../recipes/recipe-list/recipe-list';
 import { Header } from '../../shared/components/header/header';
+import { ApiService } from '../../services/api-service/api-service';
 
 const EMOJI: Record<string, string> = {
   Entrée: '🥗',
@@ -29,6 +30,7 @@ const EMOJI: Record<string, string> = {
 export class HomeComponent {
   private readonly recipes: WritableSignal<Recipe[]> = signal([]);
   private recipeService = inject(RecipeService);
+  private apiService = inject(ApiService);
 
   readonly query = signal('');
 
@@ -57,14 +59,14 @@ export class HomeComponent {
   }
 
   private loadRecipes() {
-    this.recipeService.getAllRecipes().subscribe({
-      next: (apiResponse) => {
-        this.recipes.set(apiResponse);
-      },
-      error: (err) => {
-        console.log(err);
-      },
-    });
+      this.apiService.getAllRecipes().subscribe({
+        next: (apiResponse) => {
+          this.recipes.set(apiResponse.results);
+        },
+        error: (err) => {
+          console.log(err);
+        },
+      });
   }
 
   onSearch(event: Event): void {

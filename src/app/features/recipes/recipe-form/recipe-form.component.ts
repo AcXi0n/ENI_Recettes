@@ -3,7 +3,7 @@ import { Recipe } from '../../../models/recipe';
 import { Footer } from '../../../shared/components/footer/footer';
 import { Header } from '../../../shared/components/header/header';
 import { Router } from '@angular/router';
-import { RecipeService } from '../../../services/recipe-service';
+import { RecipeService } from '../../../services/recipe-service/recipe-service';
 
 @Component({
   selector: 'app-recipe-form',
@@ -26,14 +26,7 @@ export class RecipeFormComponent {
   });
 
   onSubmit(event: Event): void {
-    this.recipeService.addRecipe(this.recipe()!).subscribe({
-      next: (result) => {
-        console.log('Success');
-      },
-      error: (err) => {
-        console.log(err);
-      },
-    });
+    this.recipeService.addRecipe(this.recipe()!);
     this.router.navigate(['/']);
   }
 
@@ -42,13 +35,6 @@ export class RecipeFormComponent {
   }
 
   onDelete(): void {
-    this.recipeService.deleteRecipe(this.recipe()!.recipe_title).subscribe({
-      next: (result) => {
-        console.log('Success');
-      },
-      error: (err) => {
-        console.log(err);
-      },
-    });
+    this.recipeService.deleteRecipe(this.recipe()!.recipe_title);
   }
 }

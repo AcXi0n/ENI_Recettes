@@ -1,5 +1,5 @@
 import { Component, input, output } from '@angular/core';
-import { Recipe } from '../../models/recipe';
+import { Recipe } from '../../../models/recipe';
 import { RouterLink } from '@angular/router';
 
 const EMOJI: Record<string, string> = {

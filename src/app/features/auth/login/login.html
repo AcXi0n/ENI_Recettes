@@ -1,0 +1,54 @@
+<app-header
+  [showSearch]="false"
+  [showBack]="false"
+  backLabel="Retour aux recettes"
+  backUrl="/"
+  kicker="Découverte gourmande"
+  title="Login">
+</app-header>
+
+<main class="page">
+  <section class="card" aria-labelledby="login-title">
+    <div class="card__icon" aria-hidden="true">👩‍🍳</div>
+    <p class="card__kicker">Bienvenue en cuisine</p>
+    <h1 id="login-title">Connexion</h1>
+    <p class="card__intro">
+      Connectez-vous pour publier, modifier vos recettes et voter pour vos préférées.
+    </p>
+
+    @if (message()) {
+      <p class="message" role="alert">{{ message() }}</p>
+    }
+
+    @if (!this.authService.isLogged) {
+      <form (ngSubmit)="login()">
+        <div class="field">
+          <label for="username">Identifiant</label>
+          <input
+            id="username" name="username" [(ngModel)]="username"
+            type="text" required maxlength="150" autocomplete="username"
+            autocapitalize="none" spellcheck="false" placeholder="Votre identifiant"
+          />
+        </div>
+
+        <div class="field">
+          <label for="password">Mot de passe</label>
+          <input
+            id="password" name="password" [(ngModel)]="password" type="password"
+            required maxlength="128" type="password"
+          />
+          <label class="show" for="show-password">
+          </label>
+        </div>
+
+        <button class="button button--full" type="submit">Connexion</button>
+      </form>
+    } @else {
+      <form (ngSubmit)="logout()">
+        <button class="button button--full" type="submit">Se déconnecter</button>
+      </form>
+    }
+  </section>
+</main>
+
+<app-footer/>

@@ -1,8 +1,9 @@
 import { Routes } from '@angular/router';
 
 export const routes: Routes = [
-    { path: '', loadComponent: () => import('./home/home.component').then(m => m.HomeComponent) },
-    { path: 'ajout', loadComponent: () => import('./recipe-form/recipe-form.component').then(m => m.RecipeFormComponent) },
-    { path: 'edit/:name', loadComponent: () => import('./recipe-form/recipe-form.component').then(m => m.RecipeFormComponent) },
-    { path: 'detail/:name', loadComponent: () => import('./recipes/recipe-detail/recipe-detail').then(m => m.RecipeDetail) }
+    { path: '', loadComponent: () => import('./features/home/home.component').then(m => m.HomeComponent) },
+    { path: 'ajout', loadComponent: () => import('./features/recipes/recipe-form/recipe-form.component').then(m => m.RecipeFormComponent) },
+    { path: 'edit/:name', loadComponent: () => import('./features/recipes/recipe-form/recipe-form.component').then(m => m.RecipeFormComponent) },
+    { path: 'detail/:name', loadComponent: () => import('./features/recipes/recipe-detail/recipe-detail').then(m => m.RecipeDetail) },
+    { path: 'login', loadComponent: () => import('./features/auth/login/login').then(m => m.Login) },
 ];

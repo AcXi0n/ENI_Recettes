@@ -36,6 +36,12 @@
         ← {{ backLabel() }}
       </a>
     }
+    @if (!this.authService.isLogged) {
+      <button class="btn" aria-label="Se connecter" [routerLink]="['/login']">Connexion</button>
+    } @else {
+      <a class="back" href="/ajout">Ajouter une nouvelle recette</a>
+      <button class="btn" aria-label="Se déconnecter" [routerLink]="['/login']">Déconnexion</button>
+    }
 
   </div>
 

@@ -1,11 +1,11 @@
 import { Component, computed, inject, signal, WritableSignal } from '@angular/core';
 
-import { Recipe } from '../models/recipe';
-import { RecipeService } from '../services/recipe-service';
+import { Recipe } from '../../models/recipe';
+import { RecipeService } from '../../services/recipe-service';
 import { RouterLink } from '@angular/router';
-import { Footer } from '../shared/components/footer/footer';
+import { Footer } from '../../shared/components/footer/footer';
 import { RecipeList } from '../recipes/recipe-list/recipe-list';
-import { Header } from '../shared/components/header/header';
+import { Header } from '../../shared/components/header/header';
 
 const EMOJI: Record<string, string> = {
   Entrée: '🥗',
@@ -24,7 +24,7 @@ const EMOJI: Record<string, string> = {
   selector: 'app-home',
   templateUrl: './home.component.html',
   styleUrl: './home.component.css',
-  imports: [RouterLink, Footer, RecipeList, Header],
+  imports: [Footer, RecipeList, Header],
 })
 export class HomeComponent {
   private readonly recipes: WritableSignal<Recipe[]> = signal([]);

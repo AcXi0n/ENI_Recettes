@@ -1,5 +1,6 @@
-import { Component, input, output } from '@angular/core';
+import { Component, inject, input, output } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { AuthService } from '../../../services/auth-service';
 
 @Component({
   imports: [RouterLink],
@@ -21,6 +22,8 @@ export class Header {
   // Hero
   kicker = input<string>('Cuisine maison');
   title = input<string>('Des recettes qui donnent faim');
+
+  authService = inject(AuthService);
 
   onSearch(event: Event): void {
     const value = (event.target as HTMLInputElement).value;

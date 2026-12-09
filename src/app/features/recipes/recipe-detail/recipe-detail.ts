@@ -1,9 +1,9 @@
 import { Component, effect, inject, input, signal, WritableSignal } from '@angular/core';
-import { RecipeService } from '../../services/recipe-service';
-import { Recipe } from '../../models/recipe';
+import { RecipeService } from '../../../services/recipe-service';
+import { Recipe } from '../../../models/recipe';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-import { Header } from '../../shared/components/header/header';
-import { Footer } from '../../shared/components/footer/footer';
+import { Header } from '../../../shared/components/header/header';
+import { Footer } from '../../../shared/components/footer/footer';
 
 @Component({
   imports: [RouterLink, Header, Footer],

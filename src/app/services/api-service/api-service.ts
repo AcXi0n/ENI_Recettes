@@ -2,10 +2,11 @@ import { inject, Service } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Recipe } from '../../models/recipe';
 import { ApiPagination } from '../../models/ApiPagination';
+import { environment } from '../../environments/environment';
 
 @Service()
 export class ApiService {
-  private BASE_URL: string = 'http://127.0.0.1:8000/api';
+  private BASE_URL: string = `${environment.apiUrl}/api`;
 
   private http = inject(HttpClient);
 
